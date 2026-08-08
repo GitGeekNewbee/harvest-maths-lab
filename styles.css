@@ -1,0 +1,361 @@
+/* Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif; /* Clean, standard font for readability */
+}
+
+body {
+    background-color: #f4f4f9;
+    color: #333;
+    touch-action: manipulation; /* Disable double-tap to zoom */
+}
+
+/* App Container */
+#app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+#main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #fff;
+    border-bottom: 2px solid #ddd;
+}
+
+#xp-display {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #ff9900;
+}
+
+#progress-bridge-container {
+    flex: 1;
+    margin: 0 20px;
+}
+
+.hidden-btn {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+/* Track Grid */
+.tracks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.track-btn {
+    padding: 30px;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.track-red { background-color: #dc3545; }
+.track-blue { background-color: #007bff; }
+.track-green { background-color: #28a745; }
+.track-yellow { background-color: #ffc107; color: #333; }
+
+.track-btn.locked {
+    opacity: 0.5;
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* Answer Display Area */
+.answer-box {
+    min-height: 50px;
+    min-width: 100px;
+    border: 2px solid #007bff;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    padding: 10px;
+    margin: 20px 0;
+    background-color: white;
+}
+
+/* Vertical Fractions */
+.fraction-display {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 5px;
+}
+
+.fraction-numerator {
+    border-bottom: 2px solid #333;
+    padding: 0 5px;
+}
+
+.fraction-denominator {
+    padding: 0 5px;
+}
+
+/* Screener Styles */
+.matching-container {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.matching-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 45%;
+}
+
+.matching-item {
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.matching-item.selected {
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+}
+
+.matching-item.matched {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    cursor: default;
+    opacity: 0.7;
+}
+
+#screener-question-text {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Fraction Input Mode */
+.fraction-input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+.fraction-input-box {
+    border: 1px solid #ccc;
+    min-width: 40px;
+    min-height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f9f9f9;
+}
+.fraction-input-box.active {
+    border: 2px solid #007bff;
+    background: #e9ecef;
+}
+.fraction-divider {
+    width: 50px;
+    height: 2px;
+    background-color: black;
+}
+
+/* Numpad */
+#custom-numpad {
+    background-color: #d1d5db;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+#custom-numpad.hidden {
+    display: none;
+}
+
+.numpad-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.numpad-row:last-child {
+    margin-bottom: 0;
+}
+
+.num-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    background-color: white;
+    color: #333;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.num-btn:active {
+    background-color: #e2e8f0;
+}
+.btn-enter {
+    width: 130px;
+    background-color: #28a745;
+    color: white;
+}
+.btn-enter:active {
+    background-color: #218838;
+}
+
+/* Modal / Overlay */
+.overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.overlay.hidden {
+    display: none;
+}
+.modal {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+}
+.modal input {
+    margin: 10px 0;
+    padding: 10px;
+    font-size: 1.2rem;
+    width: 100%;
+    text-align: center;
+}
+
+/* Dashboard */
+#dashboard-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: white;
+    z-index: 500;
+}
+#dashboard-container.hidden {
+    display: none;
+}
+.dashboard-content {
+    padding: 20px;
+}
+#print-worksheet-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #ccc;
+}
+#print-worksheet-section select, #print-worksheet-section button {
+    margin-top: 10px;
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    padding: 10px;
+}
+
+/* SVG Elements */
+.frayer-model {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+}
+
+/* Print Styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #print-container, #print-container * {
+        visibility: visible;
+    }
+    #print-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        color: black;
+        background: white;
+    }
+    .page-break {
+        page-break-before: always;
+    }
+
+    /* Ensure fractions look correct on print */
+    .fraction-display {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        vertical-align: middle;
+        margin: 0 5px;
+    }
+    .fraction-numerator {
+        border-bottom: 2px solid black;
+        padding: 0 5px;
+    }
+
+    .fraction-denominator {
+        padding: 0 5px;
+    }
+}
