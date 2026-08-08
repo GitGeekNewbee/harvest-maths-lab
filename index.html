@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Harvest Maths Lab</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app-container" class="screen-active">
+
+        <!-- Header: Gamification, Progress, Dashboard Access -->
+        <header id="main-header">
+            <div id="xp-display">XP: <span id="xp-value">0</span></div>
+            <div id="progress-bridge-container">
+                <!-- SVG Math Bridge will go here -->
+                <svg id="math-bridge-svg" width="100%" height="40px" viewBox="0 0 400 40">
+                    <line x1="0" y1="20" x2="400" y2="20" stroke="#ccc" stroke-width="4"/>
+                </svg>
+            </div>
+            <!-- Hidden button to open dashboard -->
+            <button id="btn-open-dashboard" class="hidden-btn"></button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- Screen: Welcome / Start Screener -->
+            <section id="screen-welcome" class="screen active">
+                <h1>Harvest Maths Lab</h1>
+                <p>Welcome! Let's get started with a quick assessment.</p>
+                <button id="btn-start-screener" class="btn-primary">Start Screener</button>
+            </section>
+
+            <!-- Screen: Diagnostic Placement Screener -->
+            <section id="screen-screener" class="screen">
+                <h2 id="screener-part-title">Screener</h2>
+                <div id="screener-question-container"></div>
+                <!-- Answer Input Area -->
+                <div id="answer-area">
+                    <div id="answer-display" class="answer-box"></div>
+                </div>
+            </section>
+
+            <!-- Screen: Main Menu (Tracks) -->
+            <section id="screen-tracks" class="screen">
+                <h2>Select a Track</h2>
+                <div class="tracks-grid">
+                    <button id="track-red" class="track-btn track-red locked">Red Track<br>Number Sense</button>
+                    <button id="track-blue" class="track-btn track-blue locked">Blue Track<br>Operations</button>
+                    <button id="track-green" class="track-btn track-green locked">Green Track<br>Fractions</button>
+                    <button id="track-yellow" class="track-btn track-yellow locked">Yellow Track<br>Integers</button>
+                </div>
+            </section>
+
+            <!-- Screen: Learning Flow (Concept Card, Practice, Mastery Gate) -->
+            <section id="screen-learning" class="screen">
+                <div id="learning-header">
+                    <button id="btn-back-tracks" class="btn-secondary">Back to Tracks</button>
+                    <h2 id="learning-title">Micro-Skill</h2>
+                </div>
+
+                <div id="concept-card-container"></div>
+
+                <div id="question-container"></div>
+
+                <div id="learning-answer-area">
+                    <div id="learning-answer-display" class="answer-box"></div>
+                </div>
+
+                <div id="feedback-container"></div>
+            </section>
+        </main>
+
+        <!-- Custom Numpad -->
+        <div id="custom-numpad" class="hidden">
+            <div class="numpad-row">
+                <button class="num-btn" data-val="1">1</button>
+                <button class="num-btn" data-val="2">2</button>
+                <button class="num-btn" data-val="3">3</button>
+            </div>
+            <div class="numpad-row">
+                <button class="num-btn" data-val="4">4</button>
+                <button class="num-btn" data-val="5">5</button>
+                <button class="num-btn" data-val="6">6</button>
+            </div>
+            <div class="numpad-row">
+                <button class="num-btn" data-val="7">7</button>
+                <button class="num-btn" data-val="8">8</button>
+                <button class="num-btn" data-val="9">9</button>
+            </div>
+            <div class="numpad-row">
+                <button class="num-btn" data-val="-">-</button>
+                <button class="num-btn" data-val="0">0</button>
+                <button class="num-btn" data-val=".">.</button>
+                <button class="num-btn" data-action="backspace">⌫</button>
+            </div>
+            <div class="numpad-row">
+                <button class="num-btn btn-fraction" data-action="fraction">a/b</button>
+                <button class="num-btn btn-enter" data-action="enter">Enter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Login Overlay -->
+    <div id="dashboard-login" class="overlay hidden">
+        <div class="modal">
+            <h2>Facilitator Access</h2>
+            <p>Enter PIN</p>
+            <input type="password" id="dashboard-pin" pattern="[0-9]*" inputmode="numeric">
+            <button id="btn-submit-pin" class="btn-primary">Unlock</button>
+            <button id="btn-close-login" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Facilitator Dashboard -->
+    <div id="dashboard-container" class="screen hidden">
+        <header>
+            <h2>Facilitator Dashboard</h2>
+            <button id="btn-close-dashboard" class="btn-secondary">Close</button>
+        </header>
+        <div class="dashboard-content">
+            <section id="student-status">
+                <h3>Student Status</h3>
+                <p>XP: <span id="dash-xp">0</span></p>
+                <p>Current Track: <span id="dash-track">None</span></p>
+                <p>Flags: <span id="dash-flags">None</span></p>
+                <button id="btn-clear-flags" class="btn-primary">Clear Flags</button>
+                <div id="procedural-prompts"></div>
+            </section>
+
+            <section id="print-worksheet-section">
+                <h3>Print-on-Demand Worksheet</h3>
+                <select id="print-track-select">
+                    <option value="red">Red Track</option>
+                    <option value="blue">Blue Track</option>
+                    <option value="green">Green Track</option>
+                    <option value="yellow">Yellow Track</option>
+                </select>
+                <select id="print-skill-select">
+                    <option value="1">Skill 1</option>
+                    <option value="2">Skill 2</option>
+                    <option value="3">Skill 3</option>
+                </select>
+                <button id="btn-print-worksheet" class="btn-primary">Print Worksheet</button>
+            </section>
+        </div>
+    </div>
+
+    <!-- Print Container (Hidden on Screen, visible on print) -->
+    <div id="print-container"></div>
+
+    <script src="storage.js"></script>
+    <script src="screener.js"></script>
+    <script src="curriculum.js"></script>
+    <script src="learning.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
