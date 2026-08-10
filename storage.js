@@ -8,8 +8,12 @@ class StudentStorage {
         const savedState = localStorage.getItem(this.storageKey);
         if (savedState) {
             this.state = JSON.parse(savedState);
+            if (!this.state.studentName) {
+                this.state.studentName = "";
+            }
         } else {
             this.state = {
+                studentName: "",
                 xp: 0,
                 tracksUnlocked: {
                     red: false,
@@ -35,6 +39,11 @@ class StudentStorage {
 
     saveState() {
         localStorage.setItem(this.storageKey, JSON.stringify(this.state));
+    }
+
+    setStudentName(name) {
+        this.state.studentName = name;
+        this.saveState();
     }
 
     addXP(amount) {

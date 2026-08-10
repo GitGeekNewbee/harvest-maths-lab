@@ -12,24 +12,38 @@
 
         <!-- Header: Gamification, Progress, Dashboard Access -->
         <header id="main-header">
-            <div id="xp-display">XP: <span id="xp-value">0</span></div>
+            <h1 id="main-title">Harvest Maths Lab</h1>
+            <div id="xp-display"><span id="student-name-display"></span>'s Math Bridge | XP: <span id="xp-value">0</span></div>
             <div id="progress-bridge-container">
                 <!-- SVG Math Bridge will go here -->
-                <svg id="math-bridge-svg" width="100%" height="40px" viewBox="0 0 400 40">
-                    <line x1="0" y1="20" x2="400" y2="20" stroke="#ccc" stroke-width="4"/>
+                <svg id="math-bridge-svg" width="100%" height="60px" viewBox="0 0 400 60">
+                    <!-- Base framework -->
+                    <line x1="0" y1="40" x2="400" y2="40" stroke="#ccc" stroke-width="4"/>
+
+                    <!-- Pillars -->
+                    <!-- Red Pillar -->
+                    <rect x="80" y="40" width="20" height="20" fill="#eee" class="bridge-pillar" id="pillar-red" />
+                    <!-- Blue Pillar -->
+                    <rect x="180" y="40" width="20" height="20" fill="#eee" class="bridge-pillar" id="pillar-blue" />
+                    <!-- Green Pillar -->
+                    <rect x="280" y="40" width="20" height="20" fill="#eee" class="bridge-pillar" id="pillar-green" />
+                    <!-- Yellow Pillar -->
+                    <rect x="380" y="40" width="20" height="20" fill="#eee" class="bridge-pillar" id="pillar-yellow" />
                 </svg>
             </div>
-            <!-- Hidden button to open dashboard -->
-            <button id="btn-open-dashboard" class="hidden-btn"></button>
         </header>
 
         <!-- Main Content Area -->
         <main id="main-content">
             <!-- Screen: Welcome / Start Screener -->
             <section id="screen-welcome" class="screen active">
-                <h1>Harvest Maths Lab</h1>
-                <p>Welcome! Let's get started with a quick assessment.</p>
-                <button id="btn-start-screener" class="btn-primary">Start Screener</button>
+                <p>Welcome to the Harvest Maths Lab! What is your name?</p>
+                <input type="text" id="student-name-input" placeholder="Your name" autocomplete="off" />
+                <button id="btn-save-name" class="btn-primary">Save Name</button>
+                <div id="welcome-action-container" class="hidden">
+                    <p>Welcome, <span id="welcome-name-display"></span>! Let's get started with a quick assessment.</p>
+                    <button id="btn-start-screener" class="btn-primary">Start Screener</button>
+                </div>
             </section>
 
             <!-- Screen: Diagnostic Placement Screener -->
