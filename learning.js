@@ -11,13 +11,6 @@ class LearningEngine {
         this.attemptsOnCurrent = 0;
         this.isMasteryGate = false;
 
-        // Ensure voice is loaded
-        this.voice = null;
-        speechSynthesis.onvoiceschanged = () => {
-            const voices = speechSynthesis.getVoices();
-            // Try to find UK or SA voice
-            this.voice = voices.find(v => v.lang.includes('en-ZA') || v.lang.includes('en-GB')) || voices[0];
-        };
     }
 
     startTrack(trackId) {
@@ -129,8 +122,8 @@ class LearningEngine {
         }
 
         html += `
-            <div class="concept-audio-section">
-                <button id="btn-play-audio" class="btn-secondary" style="margin-top:20px;">🔊 Listen to Concept</button>
+            <div class="concept-visual-section">
+                ${skill.conceptVisual}
             </div>
             <button id="btn-start-practice" class="btn-primary ${showPracticeBtn ? '' : 'hidden'}" style="margin-top:20px;">Start Practice</button>
         </div>`;
@@ -177,26 +170,12 @@ class LearningEngine {
             });
         }
 
-        document.getElementById('btn-play-audio').addEventListener('click', () => {
-            this.playAudio(skill.conceptAudio);
-        });
-
         document.getElementById('btn-start-practice').addEventListener('click', () => {
             container.innerHTML = '';
             aArea.style.display = 'block';
             document.getElementById('custom-numpad').classList.remove('hidden');
             this.generateNextQuestion();
         });
-    }
-
-    playAudio(text) {
-        if ('speechSynthesis' in window) {
-            speechSynthesis.cancel(); // stop previous
-            const utterance = new SpeechSynthesisUtterance(text);
-            if (this.voice) utterance.voice = this.voice;
-            utterance.rate = 0.9;
-            speechSynthesis.speak(utterance);
-        }
     }
 
     generateNextQuestion() {
@@ -266,7 +245,6 @@ class LearningEngine {
 
         if (isCorrect) {
             fContainer.innerHTML = `<div style="color:green; font-weight:bold; font-size:1.5rem;">Correct!</div>`;
-            this.playAudio("Correct.");
 
             if (this.attemptsOnCurrent === 0) {
                 this.consecutiveCorrect++;
@@ -288,7 +266,6 @@ class LearningEngine {
             if (this.attemptsOnCurrent === 1) {
                 fContainer.innerHTML = `<div style="color:red; margin-bottom:10px;">Not quite.</div>
                                         <div class="hint-text">Hint: ${this.currentQuestion.hint}</div>`;
-                this.playAudio(this.currentQuestion.hint);
             } else if (this.attemptsOnCurrent === 2) {
                 fContainer.innerHTML = `<div style="color:red; margin-bottom:10px;">Still incorrect. Look at this visual:</div>
                                         <div class="visual-hint">
@@ -314,15 +291,53 @@ class LearningEngine {
     }
 
     updateBridge() {
-        const totalXP = this.studentState.state.xp;
-        const maxXP = 500; // Arbitrary max for full bridge visual
-        const progress = Math.min((totalXP / maxXP) * 400, 400); // 400 is SVG width
+        const unlocked = this.studentState.state.tracksUnlocked;
+
+        if (unlocked.red) document.getElementById('pillar-red').setAttribute('fill', '#dc3545');
+        if (unlocked.blue) document.getElementById('pillar-blue').setAttribute('fill', '#007bff');
+        if (unlocked.green) document.getElementById('pillar-green').setAttribute('fill', '#28a745');
+        if (unlocked.yellow) document.getElementById('pillar-yellow').setAttribute('fill', '#ffc107');
+
+        // Calculate progress based on unlocked tracks
+        let progress = 0;
+        if (unlocked.red) progress = 100;
+        if (unlocked.blue) progress = 200;
+        if (unlocked.green) progress = 300;
+        if (unlocked.yellow) progress = 400;
 
         const bridgeSvg = document.getElementById('math-bridge-svg');
-        bridgeSvg.innerHTML = `
-            <line x1="0" y1="20" x2="400" y2="20" stroke="#ccc" stroke-width="4"/>
-            <line x1="0" y1="20" x2="${progress}" y2="20" stroke="#28a745" stroke-width="6"/>
-            <circle cx="${progress}" cy="20" r="5" fill="#28a745"/>
-        `;
+
+        // Remove old segments if they exist to redraw correctly
+        document.querySelectorAll('.bridge-segment').forEach(el => el.remove());
+
+        // Draw colored segments
+        if (unlocked.red) {
+            const l1 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            l1.setAttribute("class", "bridge-segment");
+            l1.setAttribute("x1", "0"); l1.setAttribute("y1", "40"); l1.setAttribute("x2", "100"); l1.setAttribute("y2", "40");
+            l1.setAttribute("stroke", "#dc3545"); l1.setAttribute("stroke-width", "6");
+            bridgeSvg.appendChild(l1);
+        }
+        if (unlocked.blue) {
+            const l2 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            l2.setAttribute("class", "bridge-segment");
+            l2.setAttribute("x1", "100"); l2.setAttribute("y1", "40"); l2.setAttribute("x2", "200"); l2.setAttribute("y2", "40");
+            l2.setAttribute("stroke", "#007bff"); l2.setAttribute("stroke-width", "6");
+            bridgeSvg.appendChild(l2);
+        }
+        if (unlocked.green) {
+            const l3 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            l3.setAttribute("class", "bridge-segment");
+            l3.setAttribute("x1", "200"); l3.setAttribute("y1", "40"); l3.setAttribute("x2", "300"); l3.setAttribute("y2", "40");
+            l3.setAttribute("stroke", "#28a745"); l3.setAttribute("stroke-width", "6");
+            bridgeSvg.appendChild(l3);
+        }
+        if (unlocked.yellow) {
+            const l4 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            l4.setAttribute("class", "bridge-segment");
+            l4.setAttribute("x1", "300"); l4.setAttribute("y1", "40"); l4.setAttribute("x2", "400"); l4.setAttribute("y2", "40");
+            l4.setAttribute("stroke", "#ffc107"); l4.setAttribute("stroke-width", "6");
+            bridgeSvg.appendChild(l4);
+        }
     }
 }

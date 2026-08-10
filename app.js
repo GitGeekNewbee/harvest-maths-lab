@@ -106,6 +106,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Handle Student Name Logic
+    const nameInput = document.getElementById('student-name-input');
+    const saveNameBtn = document.getElementById('btn-save-name');
+    const welcomeActionContainer = document.getElementById('welcome-action-container');
+    const nameDisplayHeader = document.getElementById('student-name-display');
+    const nameDisplayWelcome = document.getElementById('welcome-name-display');
+
+    function initializeName() {
+        if (studentState.state.studentName) {
+            nameInput.style.display = 'none';
+            saveNameBtn.style.display = 'none';
+            document.querySelector('#screen-welcome > p').style.display = 'none';
+            nameDisplayHeader.textContent = studentState.state.studentName;
+            nameDisplayWelcome.textContent = studentState.state.studentName;
+            welcomeActionContainer.classList.remove('hidden');
+        } else {
+            nameDisplayHeader.textContent = "Student";
+        }
+    }
+
+    saveNameBtn.addEventListener('click', () => {
+        const name = nameInput.value.trim();
+        if (name) {
+            studentState.setStudentName(name);
+            initializeName();
+        } else {
+            alert("Please enter your name.");
+        }
+    });
+
+    initializeName();
+
     // Initial state setup
     if(studentState.state.screenerCompleted) {
         updateTrackMenu();
@@ -357,9 +389,21 @@ document.addEventListener('DOMContentLoaded', () => {
         switchScreen('screen-tracks');
     });
 
-    // Dashboard Access
-    document.getElementById('btn-open-dashboard').addEventListener('click', () => {
-        document.getElementById('dashboard-login').classList.remove('hidden');
+    // Dashboard Access via Triple Click on Header Title
+    let clickCount = 0;
+    let clickTimer = null;
+
+    document.getElementById('main-title').addEventListener('click', () => {
+        clickCount++;
+        if (clickCount === 1) {
+            clickTimer = setTimeout(() => {
+                clickCount = 0;
+            }, 1000);
+        } else if (clickCount >= 3) {
+            clearTimeout(clickTimer);
+            clickCount = 0;
+            document.getElementById('dashboard-login').classList.remove('hidden');
+        }
     });
 
     document.getElementById('btn-close-login').addEventListener('click', () => {
