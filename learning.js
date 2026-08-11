@@ -52,127 +52,80 @@ class LearningEngine {
         document.getElementById('custom-numpad').classList.add('hidden');
 
         // Build Concept Card UI
-        let html = `<div class="concept-card">`;
+        let currentStep = 0;
+        const totalSteps = skill.conceptVisual.length;
 
-        // Frayer model if vocabulary warmup required
-        let showPracticeBtn = true;
-        if (this.studentState.state.vocabularyWarmupRequired) {
-            showPracticeBtn = false; // Hide until warmup is completed
-            // Basic data for the Frayer model depending on the track/skill
-            let vocabTerms = [];
-            if (this.currentTrackId === 'red') {
-                vocabTerms = [
-                    { t: "Definition", v: "The position of a digit in a number." },
-                    { t: "Examples", v: "Hundreds, Tens, Units" },
-                    { t: "Characteristics", v: "Determines the value" }
-                ];
-            } else if (this.currentTrackId === 'blue') {
-                vocabTerms = [
-                    { t: "Definition", v: "A mathematical process like adding." },
-                    { t: "Examples", v: "+, -, x, /" },
-                    { t: "Characteristics", v: "Combines or separates numbers" }
-                ];
-            } else if (this.currentTrackId === 'green') {
-                vocabTerms = [
-                    { t: "Definition", v: "A part of a whole." },
-                    { t: "Examples", v: "1/2, 3/4" },
-                    { t: "Characteristics", v: "Has a numerator and denominator" }
-                ];
-            } else {
-                 vocabTerms = [
-                    { t: "Definition", v: "A whole number, positive or negative." },
-                    { t: "Examples", v: "-3, 0, 5" },
-                    { t: "Characteristics", v: "No fractions or decimals" }
-                ];
+        const renderConceptStep = () => {
+            let html = `<div class="concept-card">`;
+            html += `<div class="concept-visual-section">`;
+
+            // Render steps up to currentStep
+            for (let i = 0; i <= currentStep; i++) {
+                html += skill.conceptVisual[i];
             }
 
-            // Shuffle them for the user to select
-            let shuffledTerms = [...vocabTerms].sort(() => 0.5 - Math.random());
+            html += `</div>`;
 
-            html += `
-                <div class="frayer-model-warmup">
-                    <p style="text-align:center; font-weight:bold; margin-bottom: 10px;">Mandatory Warm-up: Match the terms to the Frayer Model boxes to proceed.</p>
-                    <div class="frayer-choices" style="display:flex; justify-content:space-around; margin-bottom:15px;">
-                        ${shuffledTerms.map((t, i) => `<button class="frayer-choice-btn btn-secondary" data-val="${t.v}" data-target="${t.t}">${t.v}</button>`).join('')}
-                    </div>
-                    <div class="frayer-model">
-                        <svg viewBox="0 0 400 300" width="100%" height="auto">
-                            <rect x="10" y="10" width="380" height="280" fill="none" stroke="#333" stroke-width="2"/>
-                            <line x1="200" y1="10" x2="200" y2="290" stroke="#333" stroke-width="2"/>
-                            <line x1="10" y1="150" x2="390" y2="150" stroke="#333" stroke-width="2"/>
-                            <ellipse cx="200" cy="150" rx="60" ry="40" fill="#fff" stroke="#333" stroke-width="2"/>
-                            <text x="200" y="155" text-anchor="middle" font-weight="bold">${skill.title}</text>
+            if (currentStep < totalSteps - 1) {
+                html += `<button id="btn-next-step" class="btn-secondary" style="margin-top:20px;">Next Step</button>`;
+            } else {
+                html += `<button id="btn-start-worked-example" class="btn-primary" style="margin-top:20px;">Start Worked Example</button>`;
+            }
 
-                            <!-- Clickable targets -->
-                            <rect id="fm-target-Definition" x="20" y="20" width="170" height="120" fill="rgba(0,123,255,0.1)" stroke="#007bff" stroke-dasharray="5,5" style="cursor:pointer;"/>
-                            <text x="105" y="40" text-anchor="middle" font-weight="bold">Definition</text>
-                            <text id="fm-text-Definition" x="105" y="80" text-anchor="middle" font-size="12" fill="#555">Tap to place...</text>
+            html += `</div>`;
+            container.innerHTML = html;
 
-                            <rect id="fm-target-Characteristics" x="210" y="20" width="170" height="120" fill="rgba(0,123,255,0.1)" stroke="#007bff" stroke-dasharray="5,5" style="cursor:pointer;"/>
-                            <text x="295" y="40" text-anchor="middle" font-weight="bold">Characteristics</text>
-                            <text id="fm-text-Characteristics" x="295" y="80" text-anchor="middle" font-size="12" fill="#555">Tap to place...</text>
-
-                            <rect id="fm-target-Examples" x="20" y="160" width="170" height="120" fill="rgba(0,123,255,0.1)" stroke="#007bff" stroke-dasharray="5,5" style="cursor:pointer;"/>
-                            <text x="105" y="180" text-anchor="middle" font-weight="bold">Examples</text>
-                            <text id="fm-text-Examples" x="105" y="220" text-anchor="middle" font-size="12" fill="#555">Tap to place...</text>
-                        </svg>
-                    </div>
-                </div>
-            `;
-        }
-
-        html += `
-            <div class="concept-visual-section">
-                ${skill.conceptVisual}
-            </div>
-            <button id="btn-start-practice" class="btn-primary ${showPracticeBtn ? '' : 'hidden'}" style="margin-top:20px;">Start Practice</button>
-        </div>`;
-
-        container.innerHTML = html;
-
-        // Frayer Model Logic
-        if (this.studentState.state.vocabularyWarmupRequired) {
-            let selectedChoiceBtn = null;
-            let matchesFound = 0;
-
-            document.querySelectorAll('.frayer-choice-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    document.querySelectorAll('.frayer-choice-btn').forEach(b => b.style.backgroundColor = '');
-                    selectedChoiceBtn = e.target;
-                    selectedChoiceBtn.style.backgroundColor = '#0056b3';
+            if (currentStep < totalSteps - 1) {
+                document.getElementById('btn-next-step').addEventListener('click', () => {
+                    currentStep++;
+                    renderConceptStep();
                 });
-            });
+            } else {
+                document.getElementById('btn-start-worked-example').addEventListener('click', () => {
+                    this.startWorkedExample();
+                });
+            }
+        };
 
-            ['Definition', 'Characteristics', 'Examples'].forEach(targetType => {
-                const targetRect = document.getElementById(`fm-target-${targetType}`);
-                if (targetRect) {
-                    targetRect.addEventListener('click', () => {
-                        if (selectedChoiceBtn) {
-                            if (selectedChoiceBtn.dataset.target === targetType) {
-                                document.getElementById(`fm-text-${targetType}`).textContent = selectedChoiceBtn.dataset.val;
-                                document.getElementById(`fm-text-${targetType}`).setAttribute('fill', 'green');
-                                targetRect.setAttribute('stroke', 'green');
-                                selectedChoiceBtn.style.display = 'none';
-                                selectedChoiceBtn = null;
-                                matchesFound++;
-                                if (matchesFound === 3) {
-                                    document.getElementById('btn-start-practice').classList.remove('hidden');
-                                    alert("Warm-up complete! You may now begin practice.");
-                                }
-                            } else {
-                                // Wrong match
-                                targetRect.setAttribute('stroke', 'red');
-                                setTimeout(() => targetRect.setAttribute('stroke', '#007bff'), 500);
-                            }
-                        }
-                    });
-                }
-            });
+        renderConceptStep();
+    }
+
+    startWorkedExample() {
+        const container = document.getElementById('concept-card-container');
+        container.innerHTML = '';
+        const qContainer = document.getElementById('question-container');
+        document.getElementById('feedback-container').innerHTML = '';
+
+        // Generate a question for the worked example
+        const workedExampleQ = ContentGenerator.generateQuestion(this.studentState.state.currentSkill);
+
+        let qText = workedExampleQ.q;
+        if (workedExampleQ.isFraction && qText.includes('/')) {
+             qText = qText.replace(/(\d+)\/(\d+)/g, '<span class="fraction-display"><span class="fraction-numerator">$1</span><span class="fraction-denominator">$2</span></span>');
         }
 
-        document.getElementById('btn-start-practice').addEventListener('click', () => {
-            container.innerHTML = '';
-            aArea.style.display = 'block';
+        let aText = workedExampleQ.a;
+        if (workedExampleQ.isFraction && aText.includes('/')) {
+             aText = aText.replace(/(\d+)\/(\d+)/g, '<span class="fraction-display"><span class="fraction-numerator">$1</span><span class="fraction-denominator">$2</span></span>');
+        }
+
+        qContainer.innerHTML = `
+            <div class="worked-example-box" style="background:#e9ecef; padding:20px; border-radius:8px; border:1px solid #ccc;">
+                <h3 style="color:#007bff; margin-bottom:15px;">Worked Example</h3>
+                <div class="practice-question">${qText}</div>
+                <div class="worked-example-solution" style="margin-top:15px; font-size:1.2rem;">
+                    <strong>Solution:</strong> ${workedExampleQ.solution}
+                </div>
+                <div class="worked-example-answer" style="margin-top:10px; font-weight:bold; font-size:1.5rem; color:#28a745;">
+                    Answer: ${aText}
+                </div>
+                <button id="btn-understand-start" class="btn-primary" style="margin-top:20px;">I Understand - Start Practice</button>
+            </div>
+        `;
+
+        document.getElementById('btn-understand-start').addEventListener('click', () => {
+            qContainer.innerHTML = '';
+            document.getElementById('learning-answer-area').style.display = 'block';
             document.getElementById('custom-numpad').classList.remove('hidden');
             this.generateNextQuestion();
         });
@@ -267,12 +220,11 @@ class LearningEngine {
                 fContainer.innerHTML = `<div style="color:red; margin-bottom:10px;">Not quite.</div>
                                         <div class="hint-text">Hint: ${this.currentQuestion.hint}</div>`;
             } else if (this.attemptsOnCurrent === 2) {
-                fContainer.innerHTML = `<div style="color:red; margin-bottom:10px;">Still incorrect. Look at this visual:</div>
-                                        <div class="visual-hint">
-                                            <svg width="200" height="50">
-                                                <rect width="200" height="40" fill="#f8d7da" stroke="#dc3545"/>
-                                                <text x="100" y="25" text-anchor="middle" fill="#dc3545" font-weight="bold">Review the Concept</text>
-                                            </svg>
+                const track = CURRICULUM[this.currentTrackId];
+                const skill = track.skills[this.currentSkillIndex];
+                fContainer.innerHTML = `<div style="color:red; margin-bottom:10px;">Still incorrect. Let's review the concept steps:</div>
+                                        <div class="visual-hint concept-visual-section" style="text-align:left; font-size:0.9em; background:#fff3cd; border:1px solid #ffeeba; padding:10px; border-radius:5px;">
+                                            ${skill.conceptVisual.join('')}
                                         </div>`;
             } else {
                 // Attempt 3 Logic

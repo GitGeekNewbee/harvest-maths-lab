@@ -161,11 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let screenerState = {
         part: 1,
         questionIndex: 0,
-        scores: { part1: 0, part2: 0, part3: 0, part4: 0 },
-        part1Matches: 0,
-        part1Incorrect: 0, // Track incorrect attempts to calculate true score
-        selectedTerm: null,
-        selectedDef: null
+        scores: { part1: 0, part2: 0, part3: 0, part4: 0 }
     };
 
     function startScreener() {
@@ -173,18 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
         screenerState.part = 1;
         screenerState.questionIndex = 0;
         screenerState.scores = { part1: 0, part2: 0, part3: 0, part4: 0 };
-        screenerState.part1Incorrect = 0;
         renderScreenerQuestion();
-    }
-
-    function shuffle(array) {
-        let currentIndex = array.length,  randomIndex;
-        while (currentIndex != 0) {
-            randomIndex = Math.floor(Math.random() * currentIndex);
-            currentIndex--;
-            [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
-        }
-        return array;
     }
 
     function renderScreenerQuestion() {
@@ -197,125 +182,37 @@ document.addEventListener('DOMContentLoaded', () => {
         isFractionMode = false;
         updateDisplay(answerDisplay);
 
-        if (screenerState.part === 1) {
-            title.textContent = "Part 1: Vocabulary Matching";
-            answerArea.style.display = 'none'; // Hide numpad/answer box for matching
-            numpad.classList.add('hidden');
+        const partKey = `part${screenerState.part}`;
+        const questions = SCREENER_QUESTIONS[partKey];
 
-            const terms = shuffle([...SCREENER_QUESTIONS.part1]);
-            const defs = shuffle([...SCREENER_QUESTIONS.part1]);
+        if (screenerState.questionIndex < questions.length) {
+            title.textContent = `Part ${screenerState.part}: Question ${screenerState.questionIndex + 1} of ${questions.length}`;
+            answerArea.style.display = 'block';
+            numpad.classList.remove('hidden');
 
-            let html = '<div class="matching-container"><div class="matching-column" id="terms-col">';
-            terms.forEach((t, i) => html += `<div class="matching-item term" data-idx="${i}" data-term="${t.term}">${t.term}</div>`);
-            html += '</div><div class="matching-column" id="defs-col">';
-            defs.forEach((d, i) => html += `<div class="matching-item def" data-idx="${i}" data-def="${d.definition}">${d.definition}</div>`);
-            html += '</div></div>';
+            const q = questions[screenerState.questionIndex];
 
-            container.innerHTML = html;
-
-            // Matching Logic
-            screenerState.selectedTerm = null;
-            screenerState.selectedDef = null;
-            screenerState.part1Matches = 0;
-
-            document.querySelectorAll('.matching-item.term').forEach(el => {
-                el.addEventListener('click', (e) => {
-                    if (el.classList.contains('matched')) return;
-                    document.querySelectorAll('.matching-item.term').forEach(t => t.classList.remove('selected'));
-                    el.classList.add('selected');
-                    screenerState.selectedTerm = el;
-                    checkMatch();
-                });
-            });
-
-            document.querySelectorAll('.matching-item.def').forEach(el => {
-                el.addEventListener('click', (e) => {
-                    if (el.classList.contains('matched')) return;
-                    document.querySelectorAll('.matching-item.def').forEach(d => d.classList.remove('selected'));
-                    el.classList.add('selected');
-                    screenerState.selectedDef = el;
-                    checkMatch();
-                });
-            });
-
-        } else {
-            const partKey = `part${screenerState.part}`;
-            const questions = SCREENER_QUESTIONS[partKey];
-
-            if (screenerState.questionIndex < questions.length) {
-                title.textContent = `Part ${screenerState.part}: Question ${screenerState.questionIndex + 1} of ${questions.length}`;
-                answerArea.style.display = 'block';
-                numpad.classList.remove('hidden');
-
-                const q = questions[screenerState.questionIndex];
-
-                let qText = q.q;
-                if (q.isFraction && qText.includes('/')) {
-                     qText = qText.replace(/(\d+)\/(\d+)/g, '<span class="fraction-display"><span class="fraction-numerator">$1</span><span class="fraction-denominator">$2</span></span>');
-                }
-
-                container.innerHTML = `<div id="screener-question-text">${qText}</div>`;
-
-                if (q.isFraction) {
-                     // Auto-enable fraction mode if the answer expects a fraction
-                     isFractionMode = true;
-                     fractionState = { numerator: "", denominator: "", activePart: "numerator" };
-                     updateDisplay(answerDisplay);
-                }
-            } else {
-                // Move to next part
-                screenerState.part++;
-                screenerState.questionIndex = 0;
-                if (screenerState.part <= 4) {
-                    renderScreenerQuestion();
-                } else {
-                    finishScreener();
-                }
+            let qText = q.q;
+            if (q.isFraction && qText.includes('/')) {
+                 qText = qText.replace(/(\d+)\/(\d+)/g, '<span class="fraction-display"><span class="fraction-numerator">$1</span><span class="fraction-denominator">$2</span></span>');
             }
-        }
-    }
 
-    function checkMatch() {
-        if (screenerState.selectedTerm && screenerState.selectedDef) {
-            const term = screenerState.selectedTerm.dataset.term;
-            const def = screenerState.selectedDef.dataset.def;
+            container.innerHTML = `<div id="screener-question-text">${qText}</div>`;
 
-            const correctDef = SCREENER_QUESTIONS.part1.find(t => t.term === term).definition;
-
-            if (def === correctDef) {
-                screenerState.selectedTerm.classList.add('matched');
-                screenerState.selectedTerm.classList.remove('selected');
-                screenerState.selectedDef.classList.add('matched');
-                screenerState.selectedDef.classList.remove('selected');
-                screenerState.scores.part1++;
-                screenerState.part1Matches++;
-
-                screenerState.selectedTerm = null;
-                screenerState.selectedDef = null;
-
-                if (screenerState.part1Matches === SCREENER_QUESTIONS.part1.length) {
-                    setTimeout(() => {
-                        screenerState.part = 2;
-                        renderScreenerQuestion();
-                    }, 1000);
-                }
+            if (q.isFraction) {
+                 // Auto-enable fraction mode if the answer expects a fraction
+                 isFractionMode = true;
+                 fractionState = { numerator: "", denominator: "", activePart: "numerator" };
+                 updateDisplay(answerDisplay);
+            }
+        } else {
+            // Move to next part
+            screenerState.part++;
+            screenerState.questionIndex = 0;
+            if (screenerState.part <= 4) {
+                renderScreenerQuestion();
             } else {
-                // Incorrect match, briefly show error then reset selection
-                screenerState.part1Incorrect++;
-                screenerState.selectedTerm.style.backgroundColor = '#f8d7da';
-                screenerState.selectedDef.style.backgroundColor = '#f8d7da';
-                setTimeout(() => {
-                    if (screenerState.selectedTerm) {
-                        screenerState.selectedTerm.style.backgroundColor = '';
-                        screenerState.selectedTerm.classList.remove('selected');
-                    }
-                    if (screenerState.selectedDef) {
-                        screenerState.selectedDef.style.backgroundColor = '';
-                        screenerState.selectedDef.classList.remove('selected');
-                    }
-                    screenerState.selectedTerm = null;
-                    screenerState.selectedDef = null;
-                }, 500);
+                finishScreener();
             }
         }
     }
@@ -339,23 +236,20 @@ document.addEventListener('DOMContentLoaded', () => {
         studentState.state.screenerCompleted = true;
         studentState.state.screenerScores = screenerState.scores;
 
-        // Calculate true Part 1 score (penalize for wrong attempts)
-        const totalAttempts = SCREENER_QUESTIONS.part1.length + screenerState.part1Incorrect;
-        const part1Score = totalAttempts > 0 ? screenerState.scores.part1 / totalAttempts : 0;
+        const p1Score = screenerState.scores.part1;
+        const p2Score = screenerState.scores.part2;
+        const p3Score = screenerState.scores.part3;
+        const p4Score = screenerState.scores.part4;
 
-        const part2Score = screenerState.scores.part2 / SCREENER_QUESTIONS.part2.length;
-        const part3Score = screenerState.scores.part3 / SCREENER_QUESTIONS.part3.length;
-        const part4Score = screenerState.scores.part4 / SCREENER_QUESTIONS.part4.length;
+        studentState.state.tracksUnlocked = { red: false, blue: false, green: false, yellow: false };
 
-        studentState.setVocabularyWarmup(part1Score < 0.85);
-
-        if (part2Score < 0.85) {
+        if (p1Score < 4) {
             studentState.unlockTrack('red');
             studentState.state.currentTrack = 'red';
-        } else if (part3Score < 0.85) {
+        } else if (p2Score < 4) {
             studentState.unlockTrack('blue');
             studentState.state.currentTrack = 'blue';
-        } else if (part4Score < 0.85) {
+        } else if (p3Score < 4) {
             studentState.unlockTrack('green');
             studentState.state.currentTrack = 'green';
         } else {
@@ -469,6 +363,59 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initial UI Update
     document.getElementById('xp-value').textContent = studentState.state.xp;
     if(learningEngine) learningEngine.updateBridge();
+
+    // Print Diagnostic Test Logic
+    document.getElementById('btn-print-diagnostic').addEventListener('click', () => {
+        let printHtml = `
+            <div class="print-page">
+                <h1>Harvest Maths Lab - Diagnostic Screener</h1>
+                <p><strong>Student Name:</strong> ___________________________</p>
+                <p><strong>Date:</strong> ___________________</p>
+                <br>
+        `;
+        let answerKeyHtml = `
+            <div class="print-page">
+                <h1>Harvest Maths Lab - Diagnostic Answer Key</h1>
+                <br>
+        `;
+
+        for (let i = 1; i <= 4; i++) {
+            const partKey = `part${i}`;
+            const questions = SCREENER_QUESTIONS[partKey];
+            const partTitles = ["Part 1: Number Sense (Red)", "Part 2: Operations (Blue)", "Part 3: Fractions (Green)", "Part 4: Integers (Yellow)"];
+
+            printHtml += `<h3>${partTitles[i-1]}</h3>`;
+            answerKeyHtml += `<h3>${partTitles[i-1]}</h3>`;
+
+            questions.forEach((q, idx) => {
+                let qText = q.q;
+                if (q.isFraction && qText.includes('/')) {
+                    qText = qText.replace(/(\d+)\/(\d+)/g, '<span class="fraction-display"><span class="fraction-numerator">$1</span><span class="fraction-denominator">$2</span></span>');
+                }
+                printHtml += `<p class="print-q"><b>Q${idx+1}:</b> ${qText} <br><br> ___________________ </p>`;
+
+                let aText = q.a;
+                if (q.isFraction && aText.includes('/')) {
+                    aText = aText.replace(/(\d+)\/(\d+)/g, '<span class="fraction-display"><span class="fraction-numerator">$1</span><span class="fraction-denominator">$2</span></span>');
+                }
+                answerKeyHtml += `<p class="print-a"><b>A${idx+1}:</b> ${aText} </p>`;
+            });
+            printHtml += `<hr>`;
+            answerKeyHtml += `<hr>`;
+        }
+
+        printHtml += `</div><div class="page-break"></div>`;
+        answerKeyHtml += `</div>`;
+
+        const printContainer = document.getElementById('print-container');
+        printContainer.innerHTML = printHtml + answerKeyHtml;
+
+        window.print();
+
+        setTimeout(() => {
+            printContainer.innerHTML = '';
+        }, 1000);
+    });
 
     // Print Worksheet Logic
     document.getElementById('print-track-select').addEventListener('change', (e) => {
