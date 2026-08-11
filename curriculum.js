@@ -2,308 +2,190 @@ const CURRICULUM = {
     red: {
         name: "Number Sense",
         skills: [
-            { id: "red_1", title: "Place Value to 1000s", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>The value a digit has because of its place in a number.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Increases by 10 times as you move left.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>4000 (Thousands), 300 (Hundreds), 20 (Tens), 5 (Units)</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <rect x="10" y="10" width="30" height="30" fill="#dc3545" /><text x="25" y="30" text-anchor="middle" fill="#fff" font-size="14">Th</text>
-                                <rect x="50" y="10" width="30" height="30" fill="#007bff" /><text x="65" y="30" text-anchor="middle" fill="#fff" font-size="14">H</text>
-                                <rect x="90" y="10" width="30" height="30" fill="#28a745" /><text x="105" y="30" text-anchor="middle" fill="#fff" font-size="14">T</text>
-                                <rect x="130" y="10" width="30" height="30" fill="#ffc107" /><text x="145" y="30" text-anchor="middle" font-size="14">U</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "red_2", title: "Rounding (10, 100, 1000)", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Making a number simpler but keeping its value close to what it was.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Look at the digit to the right. 5 or more rounds up.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>73 rounds to 70. 76 rounds to 80.</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <line x1="20" y1="25" x2="180" y2="25" stroke="#333" stroke-width="2"/>
-                                <circle cx="20" cy="25" r="4" fill="#333"/><text x="20" y="45" text-anchor="middle" font-size="10">70</text>
-                                <circle cx="100" cy="25" r="4" fill="#dc3545"/><text x="100" y="15" text-anchor="middle" font-size="10" fill="#dc3545">75 (up)</text>
-                                <circle cx="180" cy="25" r="4" fill="#333"/><text x="180" y="45" text-anchor="middle" font-size="10">80</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "red_3", title: "Comparing Numbers", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Checking which number is larger, smaller, or equal.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Start comparing from the largest place value (left to right).</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>450 > 430, 120 < 150</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="100" y="30" text-anchor="middle" font-size="20">345 &nbsp; &lt; &nbsp; 354</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "red_4", title: "Multiples & Factors", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Factors divide exactly. Multiples are in the times table.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Factors are limited. Multiples are infinite.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>Factors of 12: 1, 2, 3, 4, 6, 12<br>Multiples of 3: 3, 6, 9...</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="100" y="20" text-anchor="middle" font-size="12">12 = 3 × 4</text>
-                                <text x="100" y="40" text-anchor="middle" font-size="10">(3 and 4 are factors of 12)</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "red_5", title: "Prime Numbers", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>A number with exactly two factors: 1 and itself.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Cannot be divided evenly by any other number.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>2, 3, 5, 7, 11</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <circle cx="70" cy="25" r="15" fill="#dc3545" /><text x="70" y="30" text-anchor="middle" fill="white">7</text>
-                                <circle cx="130" cy="25" r="15" fill="#007bff" /><text x="130" y="30" text-anchor="middle" fill="white">11</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` }
+            { id: "red_1", title: "Place Value to 1000s", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: Definition</strong><br>The value a digit has because of its place in a number.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Concrete Visual</strong><br>
+                    <svg class="geometric-svg" viewBox="0 0 200 50">
+                        <rect x="10" y="10" width="30" height="30" fill="#dc3545" /><text x="25" y="30" text-anchor="middle" fill="#fff" font-size="14">Th</text>
+                        <rect x="50" y="10" width="30" height="30" fill="#007bff" /><text x="65" y="30" text-anchor="middle" fill="#fff" font-size="14">H</text>
+                        <rect x="90" y="10" width="30" height="30" fill="#28a745" /><text x="105" y="30" text-anchor="middle" fill="#fff" font-size="14">T</text>
+                        <rect x="130" y="10" width="30" height="30" fill="#ffc107" /><text x="145" y="30" text-anchor="middle" font-size="14">U</text>
+                    </svg>
+                </div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Example</strong><br>In 4325, the 3 is in the Hundreds place, so its value is 300.</div>`
+            ] },
+            { id: "red_2", title: "Rounding (10, 100, 1000)", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: The Rule</strong><br>Look at the digit to the right of the place you are rounding to.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: 5 or More?</strong><br>If it is 5 or more, round up. If it is 4 or less, stay the same.</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Visual</strong><br>
+                    <svg class="geometric-svg" viewBox="0 0 200 50">
+                        <line x1="20" y1="25" x2="180" y2="25" stroke="#333" stroke-width="2"/>
+                        <circle cx="20" cy="25" r="4" fill="#333"/><text x="20" y="45" text-anchor="middle" font-size="10">70</text>
+                        <circle cx="100" cy="25" r="4" fill="#dc3545"/><text x="100" y="15" text-anchor="middle" font-size="10" fill="#dc3545">75 (up)</text>
+                        <circle cx="180" cy="25" r="4" fill="#333"/><text x="180" y="45" text-anchor="middle" font-size="10">80</text>
+                    </svg>
+                </div>`
+            ] },
+            { id: "red_3", title: "Comparing Numbers", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: The Rule</strong><br>Start comparing from the largest place value (left to right).</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Example</strong><br>Compare 345 and 354. Hundreds are the same (3).</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Finding the Difference</strong><br>Look at the tens: 4 is less than 5, so 345 &lt; 354.</div>`
+            ] },
+            { id: "red_4", title: "Multiples & Factors", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: Factors</strong><br>Factors divide exactly into a number. e.g. Factors of 12: 1, 2, 3, 4, 6, 12</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Multiples</strong><br>Multiples are in the times table. e.g. Multiples of 3: 3, 6, 9, 12...</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Highest Common Factor (HCF)</strong><br>The largest factor two numbers share. HCF of 8 and 12 is 4.</div>`,
+                `<div class="concept-visual-step"><strong>Step 4: Lowest Common Multiple (LCM)</strong><br>The smallest multiple two numbers share. LCM of 4 and 6 is 12.</div>`
+            ] },
+            { id: "red_5", title: "Prime Numbers", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: Definition</strong><br>A number with exactly two factors: 1 and itself.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Visual</strong><br>
+                    <svg class="geometric-svg" viewBox="0 0 200 50">
+                        <circle cx="70" cy="25" r="15" fill="#dc3545" /><text x="70" y="30" text-anchor="middle" fill="white">7</text>
+                        <circle cx="130" cy="25" r="15" fill="#007bff" /><text x="130" y="30" text-anchor="middle" fill="white">11</text>
+                    </svg>
+                </div>`,
+                `<div class="concept-visual-step"><strong>Step 3: List of Primes</strong><br>2, 3, 5, 7, 11, 13, 17, 19...</div>`
+            ] }
         ]
     },
     blue: {
         name: "Operations",
         skills: [
-            { id: "blue_1", title: "Column Addition", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Combining numbers to find a total.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Align by place value. Start from units.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>12 + 34 = 46</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="100" y="20" text-anchor="middle" font-size="14" font-family="monospace">  12</text>
-                                <text x="100" y="35" text-anchor="middle" font-size="14" font-family="monospace">+ 34</text>
-                                <line x1="85" y1="40" x2="115" y2="40" stroke="#333" stroke-width="1"/>
-                                <text x="100" y="50" text-anchor="middle" font-size="14" font-family="monospace">  46</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "blue_2", title: "Column Subtraction", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Finding the difference between numbers.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Borrow from next column if top digit is smaller.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>42 - 15 = 27</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="100" y="20" text-anchor="middle" font-size="14" font-family="monospace">  42</text>
-                                <text x="100" y="35" text-anchor="middle" font-size="14" font-family="monospace">- 15</text>
-                                <line x1="85" y1="40" x2="115" y2="40" stroke="#333" stroke-width="1"/>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "blue_3", title: "Long Multiplication", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Multiplying large numbers.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Multiply units, then tens (add zero), then sum.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>12 × 34</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="100" y="30" text-anchor="middle" font-size="12">Multiply by units, then tens</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "blue_4", title: "Short Division", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Dividing a number into equal parts.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>See how many times divisor fits into each digit.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>456 ÷ 2 = 228</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="90" y="30" text-anchor="end" font-size="14" font-family="monospace">2 )</text>
-                                <line x1="95" y1="18" x2="135" y2="18" stroke="#333" stroke-width="1"/>
-                                <text x="115" y="30" text-anchor="middle" font-size="14" font-family="monospace">456</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "blue_5", title: "Order of Operations", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>The rules of what to calculate first.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>BODMAS: Brackets, Orders, Div/Mult, Add/Sub.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>2 + 3 × 4 = 14 (not 20)</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="100" y="30" text-anchor="middle" font-size="16" font-weight="bold">B O D M A S</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` }
+            { id: "blue_1", title: "Column Addition", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: Alignment</strong><br>Align numbers by their place value columns.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Start from the Right</strong><br>Always start adding from the Units column.</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Visual</strong><br>
+                    <svg class="geometric-svg" viewBox="0 0 200 50">
+                        <text x="100" y="20" text-anchor="middle" font-size="14" font-family="monospace">  12</text>
+                        <text x="100" y="35" text-anchor="middle" font-size="14" font-family="monospace">+ 34</text>
+                        <line x1="85" y1="40" x2="115" y2="40" stroke="#333" stroke-width="1"/>
+                        <text x="100" y="50" text-anchor="middle" font-size="14" font-family="monospace">  46</text>
+                    </svg>
+                </div>`
+            ] },
+            { id: "blue_2", title: "Column Subtraction", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: Alignment</strong><br>Align numbers by their place value columns.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Borrowing</strong><br>If the top digit is smaller, borrow 1 ten from the next column to the left.</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Visual</strong><br>
+                    <svg class="geometric-svg" viewBox="0 0 200 50">
+                        <text x="100" y="20" text-anchor="middle" font-size="14" font-family="monospace">  42</text>
+                        <text x="100" y="35" text-anchor="middle" font-size="14" font-family="monospace">- 15</text>
+                        <line x1="85" y1="40" x2="115" y2="40" stroke="#333" stroke-width="1"/>
+                        <text x="100" y="50" text-anchor="middle" font-size="14" font-family="monospace">  27</text>
+                    </svg>
+                </div>`
+            ] },
+            { id: "blue_3", title: "Long Multiplication", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: Multiply by Units</strong><br>Multiply the top number by the units digit of the bottom number.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Multiply by Tens</strong><br>Place a 0 in the units column, then multiply by the tens digit.</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Add</strong><br>Add the two results together.</div>`
+            ] },
+            { id: "blue_4", title: "Short Division", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: Setup</strong><br>Write the dividend (number being divided) inside, and the divisor outside.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Divide</strong><br>See how many times the divisor fits into each digit, from left to right.</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Visual</strong><br>
+                    <svg class="geometric-svg" viewBox="0 0 200 50">
+                        <text x="90" y="30" text-anchor="end" font-size="14" font-family="monospace">2 )</text>
+                        <line x1="95" y1="18" x2="135" y2="18" stroke="#333" stroke-width="1"/>
+                        <text x="115" y="30" text-anchor="middle" font-size="14" font-family="monospace">456</text>
+                        <text x="115" y="15" text-anchor="middle" font-size="14" font-family="monospace">228</text>
+                    </svg>
+                </div>`
+            ] },
+            { id: "blue_5", title: "Order of Operations", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: B O</strong><br>Brackets first, then Orders (indices).</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: D M</strong><br>Division and Multiplication (left to right).</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: A S</strong><br>Addition and Subtraction (left to right).</div>`,
+                `<div class="concept-visual-step"><strong>Step 4: Example</strong><br>2 + 3 × 4 = 2 + 12 = 14 (Multiply before adding).</div>`
+            ] }
         ]
     },
     green: {
         name: "Fractions",
         skills: [
-            { id: "green_1", title: "Identifying Fractions", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>A part of a whole.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Numerator (top) = parts we have. Denominator = total parts.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>1/2, 3/4, 5/8</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <circle cx="100" cy="25" r="20" fill="none" stroke="#333" stroke-width="2"/>
-                                <path d="M 100 5 A 20 20 0 0 1 100 45 Z" fill="#28a745" stroke="#333" stroke-width="1"/>
-                                <text x="135" y="30" font-size="12">1/2</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "green_2", title: "Equivalent Fractions", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Fractions that have the same value but look different.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Multiply top and bottom by the same number.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>1/2 = 2/4 = 4/8</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <rect x="30" y="10" width="60" height="30" fill="none" stroke="#333"/>
-                                <rect x="30" y="10" width="30" height="30" fill="#28a745"/>
-                                <text x="60" y="25" text-anchor="middle" font-size="14" fill="white">1/2</text>
+            { id: "green_1", title: "Identifying Fractions", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: The Numerator</strong><br>The top number. It shows how many parts we have.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: The Denominator</strong><br>The bottom number. It shows the total number of equal parts.</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Visual</strong><br>
+                    <svg class="geometric-svg" viewBox="0 0 200 50">
+                        <circle cx="100" cy="25" r="20" fill="none" stroke="#333" stroke-width="2"/>
+                        <path d="M 100 5 A 20 20 0 0 1 100 45 Z" fill="#28a745" stroke="#333" stroke-width="1"/>
+                        <text x="135" y="30" font-size="12">1/2</text>
+                    </svg>
+                </div>`
+            ] },
+            { id: "green_2", title: "Equivalent Fractions", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: Meaning</strong><br>Fractions that look different but have the exact same value.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: The Rule</strong><br>Multiply or divide the top AND bottom by the SAME number.</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Visual</strong><br>
+                    <svg class="geometric-svg" viewBox="0 0 200 50">
+                        <rect x="30" y="10" width="60" height="30" fill="none" stroke="#333"/>
+                        <rect x="30" y="10" width="30" height="30" fill="#28a745"/>
+                        <text x="60" y="25" text-anchor="middle" font-size="14" fill="white">1/2</text>
 
-                                <rect x="110" y="10" width="60" height="30" fill="none" stroke="#333"/>
-                                <rect x="110" y="10" width="30" height="30" fill="#28a745"/>
-                                <line x1="110" y1="25" x2="170" y2="25" stroke="#333"/>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "green_3", title: "Simplify Fractions", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Making a fraction as simple as possible.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Divide top and bottom by their highest common factor.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>4/8 simplifies to 1/2</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="100" y="30" text-anchor="middle" font-size="14">4/8 &rarr; &divide;4 &rarr; 1/2</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "green_4", title: "Add/Sub (Common Denominator)", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Combining or finding the difference between fractions.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Only add/subtract numerators. Denominator stays the same.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>1/5 + 2/5 = 3/5</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="100" y="30" text-anchor="middle" font-size="14">1/5 + 2/5 = 3/5</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "green_5", title: "Fraction of a Whole Number", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Finding a part of a total quantity.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Divide by denominator, multiply by numerator.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>1/4 of 20 = 5</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="100" y="30" text-anchor="middle" font-size="12">20 &divide; 4 = 5. Then 5 × 1 = 5</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` }
+                        <rect x="110" y="10" width="60" height="30" fill="none" stroke="#333"/>
+                        <rect x="110" y="10" width="30" height="30" fill="#28a745"/>
+                        <line x1="110" y1="25" x2="170" y2="25" stroke="#333"/>
+                    </svg>
+                </div>`
+            ] },
+            { id: "green_3", title: "Simplify Fractions", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: Goal</strong><br>Make a fraction as simple as possible (smallest numbers).</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: The Method</strong><br>Find the Highest Common Factor (HCF) for the top and bottom.</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Example</strong><br>Divide both by the HCF. 4/8 &divide; 4/4 = 1/2.</div>`
+            ] },
+            { id: "green_4", title: "Add/Sub (Common Denominator)", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: Check Denominators</strong><br>Are they the same? If yes, keep the denominator exactly the same.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Calculate</strong><br>Add or subtract the numerators only.</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Visual</strong><br>
+                    <svg class="geometric-svg" viewBox="0 0 200 50">
+                        <text x="100" y="30" text-anchor="middle" font-size="14">1/5 + 2/5 = (1+2)/5 = 3/5</text>
+                    </svg>
+                </div>`
+            ] },
+            { id: "green_5", title: "Fraction of a Whole Number", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: Divide</strong><br>Divide the whole number by the denominator (bottom).</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Multiply</strong><br>Multiply that answer by the numerator (top).</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Example</strong><br>3/4 of 20 = (20 &divide; 4) × 3 = 5 × 3 = 15.</div>`
+            ] }
         ]
     },
     yellow: {
         name: "Integers",
         skills: [
-            { id: "yellow_1", title: "Identify Integers", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Whole numbers, including positive, negative, and zero.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>No fractions or decimals.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>-3, 0, 5, -100</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <line x1="10" y1="25" x2="190" y2="25" stroke="#333" stroke-width="2"/>
-                                <circle cx="50" cy="25" r="4" fill="#333"/><text x="50" y="45" text-anchor="middle" font-size="10">-5</text>
-                                <circle cx="100" cy="25" r="4" fill="#333"/><text x="100" y="45" text-anchor="middle" font-size="10">0</text>
-                                <circle cx="150" cy="25" r="4" fill="#333"/><text x="150" y="45" text-anchor="middle" font-size="10">5</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "yellow_2", title: "Compare Integers", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Finding which integer is larger or smaller.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Further right on the number line is larger.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>-2 > -5, 0 > -10</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="100" y="30" text-anchor="middle" font-size="16">-5 &nbsp; &lt; &nbsp; -2</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "yellow_3", title: "Add Integers", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Combining positive and negative numbers.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Adding a negative is the same as subtracting.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>5 + (-3) = 2</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="100" y="30" text-anchor="middle" font-size="14">5 + (-3) = 5 - 3 = 2</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "yellow_4", title: "Subtract Integers", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Taking away positive or negative numbers.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Subtracting a negative is the same as adding.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>5 - (-3) = 8</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="100" y="30" text-anchor="middle" font-size="14">5 - (-3) = 5 + 3 = 8</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` },
-            { id: "yellow_5", title: "Multiply Integers (Basic)", conceptVisual: `
-                <div class="concept-visual">
-                    <div class="frayer-grid">
-                        <div class="frayer-box"><div class="frayer-title">Definition</div>Multiplying numbers that can be positive or negative.</div>
-                        <div class="frayer-box"><div class="frayer-title">Characteristics</div>Same signs = positive. Different signs = negative.</div>
-                        <div class="frayer-box"><div class="frayer-title">Examples</div>-2 × -3 = 6, 2 × -3 = -6</div>
-                        <div class="frayer-box"><div class="frayer-title">Visual</div>
-                            <svg class="geometric-svg" viewBox="0 0 200 50">
-                                <text x="100" y="20" text-anchor="middle" font-size="12">(+) × (+) = (+) &nbsp;&nbsp;&nbsp; (-) × (-) = (+)</text>
-                                <text x="100" y="40" text-anchor="middle" font-size="12">(+) × (-) = (-) &nbsp;&nbsp;&nbsp; (-) × (+) = (-)</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>` }
+            { id: "yellow_1", title: "Identify Integers", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: Definition</strong><br>Whole numbers, including positive, negative, and zero.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Negative Contexts</strong><br>Below zero, debts, losses, and descending usually mean negative integers.</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Visual</strong><br>
+                    <svg class="geometric-svg" viewBox="0 0 200 50">
+                        <line x1="10" y1="25" x2="190" y2="25" stroke="#333" stroke-width="2"/>
+                        <circle cx="50" cy="25" r="4" fill="#333"/><text x="50" y="45" text-anchor="middle" font-size="10">-5</text>
+                        <circle cx="100" cy="25" r="4" fill="#333"/><text x="100" y="45" text-anchor="middle" font-size="10">0</text>
+                        <circle cx="150" cy="25" r="4" fill="#333"/><text x="150" y="45" text-anchor="middle" font-size="10">5</text>
+                    </svg>
+                </div>`
+            ] },
+            { id: "yellow_2", title: "Compare Integers", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: The Number Line</strong><br>Numbers further to the right are always larger.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Negative Numbers</strong><br>The closer a negative number is to zero, the larger it is.</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Example</strong><br>-2 is closer to zero than -5. So, -2 &gt; -5.</div>`
+            ] },
+            { id: "yellow_3", title: "Add Integers", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: The Rule</strong><br>Adding a negative number is exactly the same as subtracting.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Rewrite</strong><br>Change "+ (-)" into "-".</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Example</strong><br>5 + (-3) becomes 5 - 3 = 2.</div>`
+            ] },
+            { id: "yellow_4", title: "Subtract Integers", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: The Rule</strong><br>Subtracting a negative number is exactly the same as adding.</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Rewrite</strong><br>Change "- (-)" into "+".</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Example</strong><br>5 - (-3) becomes 5 + 3 = 8.</div>`
+            ] },
+            { id: "yellow_5", title: "Multiply Integers (Basic)", conceptVisual: [
+                `<div class="concept-visual-step"><strong>Step 1: Same Signs</strong><br>If both numbers are positive, or both are negative, the answer is POSITIVE. (+) × (+) = (+) and (-) × (-) = (+).</div>`,
+                `<div class="concept-visual-step"><strong>Step 2: Different Signs</strong><br>If one is positive and one is negative, the answer is NEGATIVE. (+) × (-) = (-).</div>`,
+                `<div class="concept-visual-step"><strong>Step 3: Examples</strong><br>-4 × -2 = 8. But 4 × -2 = -8.</div>`
+            ] }
         ]
     }
 };
@@ -331,6 +213,7 @@ class ContentGenerator {
                 q: `What is the value of the digit ${digit} in ${num}?`,
                 a: p.val.toString(),
                 hint: `Look at the ${p.name} column.`,
+                solution: `The digit ${digit} is in the ${p.name} place, so its value is ${p.val}.`,
                 isFraction: false
             };
         }
@@ -343,6 +226,7 @@ class ContentGenerator {
                 q: `Round ${num} to the nearest ${roundTo}.`,
                 a: ans.toString(),
                 hint: `Look at the digit to the right of the ${roundTo}s place.`,
+                solution: `Rounding ${num} to the nearest ${roundTo} gives ${ans}.`,
                 isFraction: false
             };
         }
@@ -350,10 +234,12 @@ class ContentGenerator {
              const n1 = Math.floor(Math.random() * 900) + 100;
              let n2 = Math.floor(Math.random() * 900) + 100;
              while(n1 === n2) n2 = Math.floor(Math.random() * 900) + 100;
+             const ans = Math.max(n1, n2);
              return {
                  q: `Which is larger: ${n1} or ${n2}?`,
-                 a: Math.max(n1, n2).toString(),
+                 a: ans.toString(),
                  hint: `Compare the hundreds first, then tens, then units.`,
+                 solution: `Comparing ${n1} and ${n2}, the larger number is ${ans}.`,
                  isFraction: false
              };
         }
@@ -368,17 +254,21 @@ class ContentGenerator {
             const lcm = (x, y) => (x * y) / gcd(x, y);
 
             if (isHcf) {
+                const ans = gcd(n1, n2);
                 return {
                     q: `What is the Highest Common Factor of ${n1} and ${n2}?`,
-                    a: gcd(n1, n2).toString(),
+                    a: ans.toString(),
                     hint: `Find the largest number that divides exactly into both.`,
+                    solution: `The Highest Common Factor of ${n1} and ${n2} is ${ans}.`,
                     isFraction: false
                 };
             } else {
+                const ans = lcm(n1, n2);
                 return {
                     q: `What is the Lowest Common Multiple of ${n1} and ${n2}?`,
-                    a: lcm(n1, n2).toString(),
+                    a: ans.toString(),
                     hint: `Find the smallest number that is in both their times tables.`,
+                    solution: `The Lowest Common Multiple of ${n1} and ${n2} is ${ans}.`,
                     isFraction: false
                 };
             }
@@ -399,6 +289,7 @@ class ContentGenerator {
                 q: `Which of these is prime: ${options.join(', ')}? Type the prime number.`,
                 a: thePrime.toString(),
                 hint: `A prime number only has 1 and itself as factors.`,
+                solution: `The only prime number in the list is ${thePrime}. It only has factors 1 and itself.`,
                 isFraction: false
             };
         }
@@ -407,10 +298,12 @@ class ContentGenerator {
         if (skillId === 'blue_1') {
             const n1 = Math.floor(Math.random() * 900) + 100;
             const n2 = Math.floor(Math.random() * 900) + 100;
+            const ans = n1 + n2;
             return {
                 q: `${n1} + ${n2} =`,
-                a: (n1 + n2).toString(),
+                a: ans.toString(),
                 hint: `Check your column alignment. Did you carry over correctly?`,
+                solution: `${n1} + ${n2} = ${ans}. Make sure you aligned the columns correctly.`,
                 isFraction: false
             };
         }
@@ -422,21 +315,25 @@ class ContentGenerator {
 
             let n1 = tens * 10 + u1;
             let n2 = Math.floor(Math.random() * (tens - 1)) * 10 + u2;
+            const ans = n1 - n2;
 
             return {
                 q: `${n1} - ${n2} =`,
-                a: (n1 - n2).toString(),
+                a: ans.toString(),
                 hint: `Since ${u1} is less than ${u2}, you must borrow from the tens column.`,
+                solution: `${n1} - ${n2} = ${ans}. You needed to borrow since ${u1} < ${u2}.`,
                 isFraction: false
             };
         }
         if (skillId === 'blue_3') {
             const n1 = Math.floor(Math.random() * 90) + 10;
             const n2 = Math.floor(Math.random() * 90) + 10;
+            const ans = n1 * n2;
             return {
                 q: `${n1} × ${n2} =`,
-                a: (n1 * n2).toString(),
+                a: ans.toString(),
                 hint: `Multiply by the units, then by the tens (remember the zero placeholder). Add them together.`,
+                solution: `${n1} × ${n2} = ${ans}.`,
                 isFraction: false
             };
         }
@@ -452,6 +349,7 @@ class ContentGenerator {
                 q: `${dividend} ÷ ${divisor} =`,
                 a: quotient.toString(),
                 hint: `See how many times ${divisor} fits into each digit from left to right.`,
+                solution: `${dividend} ÷ ${divisor} = ${quotient}.`,
                 isFraction: false
             };
         }
@@ -482,11 +380,13 @@ class ContentGenerator {
             const a = Math.floor(Math.random() * 10) + 2;
             const b = Math.floor(Math.random() * 10) + 2;
             const c = Math.floor(Math.random() * 10) + 2;
+            const ans = op.a(a, b, c);
 
             return {
                 q: `${op.q(a, b, c)} =`,
-                a: op.a(a, b, c).toString(),
+                a: ans.toString(),
                 hint: op.hint,
+                solution: `${op.q(a, b, c)} = ${ans}. Remember BODMAS.`,
                 isFraction: false
             };
         }
@@ -499,6 +399,7 @@ class ContentGenerator {
                 q: `Write the fraction for: ${num} part(s) shaded out of ${den} total parts.`,
                 a: `${num}/${den}`,
                 hint: `The total parts go on the bottom (denominator).`,
+                solution: `The fraction is ${num}/${den}. The numerator is ${num} and the denominator is ${den}.`,
                 isFraction: true
             };
         }
@@ -511,6 +412,7 @@ class ContentGenerator {
                  q: `Write an equivalent fraction for ${baseNum}/${baseDen} with a denominator of ${newDen}.`,
                  a: `${baseNum * mult}/${newDen}`,
                  hint: `What do you multiply ${baseDen} by to get ${newDen}? Do the same to the top.`,
+                 solution: `To get a denominator of ${newDen}, we multiplied by ${mult}. Multiply the top by ${mult} too, to get ${baseNum * mult}/${newDen}.`,
                  isFraction: true
              };
         }
@@ -527,6 +429,7 @@ class ContentGenerator {
                 q: `Simplify ${baseNum * mult}/${baseDen * mult} to its simplest form.`,
                 a: `${baseNum}/${baseDen}`,
                 hint: `Divide the top and bottom by their highest common factor.`,
+                solution: `Dividing the top and bottom of ${baseNum * mult}/${baseDen * mult} by ${mult} gives ${baseNum}/${baseDen}.`,
                 isFraction: true
             };
         }
@@ -541,6 +444,7 @@ class ContentGenerator {
                     q: `${num1}/${den} + ${num2}/${den} =`,
                     a: `${num1+num2}/${den}`,
                     hint: `Add the numerators. Keep the denominator the same.`,
+                    solution: `${num1}/${den} + ${num2}/${den} = ${num1+num2}/${den}. Remember to only add the numerators.`,
                     isFraction: true
                 };
             } else {
@@ -550,6 +454,7 @@ class ContentGenerator {
                     q: `${num1}/${den} - ${num2}/${den} =`,
                     a: `${num1-num2}/${den}`,
                     hint: `Subtract the numerators. Keep the denominator the same.`,
+                    solution: `${num1}/${den} - ${num2}/${den} = ${num1-num2}/${den}. Remember to only subtract the numerators.`,
                     isFraction: true
                 };
             }
@@ -559,10 +464,12 @@ class ContentGenerator {
             const num = Math.floor(Math.random() * (den - 1)) + 1;
             const wholeBase = Math.floor(Math.random() * 10) + 2;
             const wholeNumber = wholeBase * den;
+            const ans = (wholeNumber / den) * num;
             return {
                 q: `What is ${num}/${den} of ${wholeNumber}?`,
-                a: ((wholeNumber / den) * num).toString(),
+                a: ans.toString(),
                 hint: `Divide the whole number by the denominator, then multiply by the numerator.`,
+                solution: `${wholeNumber} &divide; ${den} = ${wholeNumber/den}. Then ${wholeNumber/den} × ${num} = ${ans}.`,
                 isFraction: false
             };
         }
@@ -582,36 +489,43 @@ class ContentGenerator {
                  q: `Write the integer for: ${ctx.text}.`,
                  a: ctx.ans,
                  hint: `Think about whether the context implies a positive or negative value.`,
+                 solution: `The integer for '${ctx.text}' is ${ctx.ans}.`,
                  isFraction: false
              };
         }
         if (skillId === 'yellow_2') {
              const n1 = -(Math.floor(Math.random() * 10) + 1);
              const n2 = -(Math.floor(Math.random() * 10) + 11);
+             const ans = Math.max(n1, n2);
              return {
                  q: `Which is larger: ${n1} or ${n2}?`,
-                 a: Math.max(n1, n2).toString(),
+                 a: ans.toString(),
                  hint: `Think of a number line. The number closer to zero is larger.`,
+                 solution: `Between ${n1} and ${n2}, the number ${ans} is closer to zero, so it is larger.`,
                  isFraction: false
              };
         }
         if (skillId === 'yellow_3') {
              const n1 = Math.floor(Math.random() * 10) + 1;
              const n2 = Math.floor(Math.random() * 10) + 1;
+             const ans = n1 - n2;
              return {
                  q: `${n1} + (-${n2}) =`,
-                 a: (n1 - n2).toString(),
+                 a: ans.toString(),
                  hint: `Adding a negative number is the same as subtracting.`,
+                 solution: `Adding a negative is like subtracting, so ${n1} + (-${n2}) = ${n1} - ${n2} = ${ans}.`,
                  isFraction: false
              };
         }
         if (skillId === 'yellow_4') {
              const n1 = Math.floor(Math.random() * 10) + 1;
              const n2 = Math.floor(Math.random() * 10) + 1;
+             const ans = n1 + n2;
              return {
                  q: `${n1} - (-${n2}) =`,
-                 a: (n1 + n2).toString(),
+                 a: ans.toString(),
                  hint: `Subtracting a negative number is the same as adding.`,
+                 solution: `Subtracting a negative is like adding, so ${n1} - (-${n2}) = ${n1} + ${n2} = ${ans}.`,
                  isFraction: false
              };
         }
@@ -620,15 +534,17 @@ class ContentGenerator {
             const sign = signs[Math.floor(Math.random() * signs.length)];
             const n1 = (Math.floor(Math.random() * 9) + 1) * sign[0];
             const n2 = (Math.floor(Math.random() * 9) + 1) * sign[1];
+            const ans = n1 * n2;
             return {
                 q: `${n1 < 0 ? `(${n1})` : n1} × ${n2 < 0 ? `(${n2})` : n2} =`,
-                a: (n1 * n2).toString(),
+                a: ans.toString(),
                 hint: `Multiply the numbers. Same signs give positive, different signs give negative.`,
+                solution: `${n1 < 0 ? `(${n1})` : n1} × ${n2 < 0 ? `(${n2})` : n2} = ${ans}.`,
                 isFraction: false
             };
         }
 
-        return { q: "Error generating question", a: "0", hint: "Error", isFraction: false };
+        return { q: "Error generating question", a: "0", hint: "Error", solution: "Error", isFraction: false };
     }
 
     static generatePrintWorksheet(trackId, skillId) {
@@ -663,7 +579,7 @@ class ContentGenerator {
 
         return {
             title: `Track: ${track.name} | Skill: ${skill.title}`,
-            concept: skill.conceptVisual, // Use the conceptVisual as the anchor chart text
+            concept: skill.conceptVisual.join(''), // Combine the steps for print
             questionsHtml: questions.join(''),
             answersHtml: answers.join('')
         };
